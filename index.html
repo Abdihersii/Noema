@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101622"><meta name="description" content="NOEMA — deterministic ambient worlds, generated entirely on your device.">
+  <title>NOEMA — A world of your own</title><link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><a class="wordmark" href="./">NOEMA<span>.</span></a><span class="eyebrow"><span class="status-dot"></span> LOCAL GENERATIVE SYSTEM</span></header>
+    <section class="intro"><p class="eyebrow">01 / THE QUIET ENGINE</p><h1>A world<br><em>of your own.</em></h1><p>Enter a seed and watch a unique landscape unfold. A small moment of stillness, rendered entirely on your device.</p></section>
+    <section class="experience" aria-label="Generative landscape">
+      <div class="scene"><canvas id="world" aria-label="Procedural landscape with mountain ridges, moon and stars" role="img"></canvas><div class="scene-caption"><span><span class="status-dot"></span> LIVE WORLD</span><span id="palette-name">DUSK</span></div></div>
+      <div class="controls">
+        <form id="seed-form"><label for="seed">WORLD SEED</label><div class="seed-row"><input id="seed" maxlength="80" autocomplete="off" spellcheck="false" value="still water"><button type="submit" class="primary">Generate</button></div></form>
+        <div class="actions"><button type="button" id="shuffle">Surprise me</button><button type="button" id="motion" aria-pressed="false">Pause motion</button><button type="button" id="audio" aria-pressed="false">Enable sound</button></div>
+      </div>
+      <p class="feedback" id="feedback" role="status" aria-live="polite">Sound is off. Same seed, same world.</p>
+    </section>
+    <footer><span>DETERMINISTIC · NO API · NO TRACKING</span><a href="https://github.com/Abdihersii/Noema">Source on GitHub ↗</a></footer>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body></html>

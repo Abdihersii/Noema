@@ -1,40 +1,51 @@
-NOEMA
+# NOEMA
 
-NOEMA is an open-source, browser-based system that generates ambient, meditative worlds in real time.
-Using procedural generation, sound synthesis, and deterministic state, it creates living visual and audio environments that evolve slowly over time.
+**A world of your own.** A browser-based ambient landscape generator. The same seed creates the same palette, terrain, stars and audio tones.
 
-All computation runs locally.
-No paid APIs.
-Just light, sound, and systems working together.
+This is the first working release of the original NOEMA concept: a small local-first generative system for stillness and creative exploration. It is not a game, medical tool or productivity tracker.
 
-Features
+![NOEMA running in Chrome](docs/preview.png)
 
-Real-time generative 3D environments (WebGL)
+## What it does
 
-Procedural color, light, and motion systems
+- Deterministic seeded worlds with layered mountain ridges, stars, moonlight and reflections.
+- Smooth, time-based Canvas 2D animation with pause and reduced-motion support.
+- Optional Web Audio synthesis, enabled only by a user gesture.
+- Shareable seeds via the URL, with no server, account, API key, analytics or runtime dependencies.
 
-Generative ambient sound via Web Audio API
+## Run locally
 
-Deterministic world states (same input → same world)
+Requires a modern browser, Python 3 for the development server and Node.js 20+ for tests.
 
-Slow, organic world evolution over time
+```bash
+npm test
+npm run dev
+```
 
-Fully client-side, zero runtime cost
+Open http://127.0.0.1:8080. Sound is off by default.
 
-Tech Stack
+## Architecture
 
-Next.js / React
+```mermaid
+flowchart LR
+  A[Seed] --> B[Pure seeded generator]
+  B --> C[World state]
+  C --> D[Canvas 2D renderer]
+  C --> E[Opt-in Web Audio synth]
+  F[Motion controls] --> D
+```
 
-TypeScript
+| File | Responsibility |
+| --- | --- |
+| `src/world.js` | Pure seed normalization, seeded PRNG, palette and world state, ridge sampling |
+| `src/main.js` | Canvas rendering, animation lifecycle, audio lifecycle and controls |
+| `tests/world.test.js` | Determinism, bounds, seed handling and phase tests |
+| `index.html`, `styles.css` | Responsive, accessible interface |
 
-Three.js + custom shaders (GLSL)
+## Scope
 
-Web Audio API / Tone.js
+This implementation intentionally uses Canvas 2D and native Web Audio rather than the earlier proposed WebGL/Three.js stack. Pixel output can vary between browser engines and displays; the generated world state itself is deterministic. The audio is an ambient three-tone synth, not a medical or sleep treatment.
 
-Deterministic procedural generation
+## License
 
-Philosophy
-
-NOEMA is not a game and not a productivity tool.
-It is a system for stillness, focus, and digital presence.
-
+MIT.
