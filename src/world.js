@@ -37,3 +37,9 @@ export function sampleRidge(ridge, x, time=0) {
   const y = ridge.base+ridge.amplitude*(Math.sin(u+phase)+.42*Math.sin(u*2.7-phase*.7)+.17*Math.sin(u*5.1+phase*.4));
   return Math.max(0,Math.min(1,y));
 }
+
+/** Seeded printing marks, independent of frame time and screen size. */
+export function createEngraving(seed) {
+  const next = random(hash(normalizeSeed(seed) + '/engraving'));
+  return Array.from({length:1600},()=>({x:next(),y:next(),length:.002+next()*.02,opacity:.08+next()*.7}));
+}

@@ -2,22 +2,27 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101622"><meta name="description" content="NOEMA — deterministic ambient worlds, generated entirely on your device.">
-  <title>NOEMA — A world of your own</title><link rel="stylesheet" href="./styles.css">
+  <meta name="theme-color" content="#e9e5db"><meta name="description" content="Noema. Seeded landscape prints made with Canvas 2D and Web Audio.">
+  <title>Noema — Landscape studies</title><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <main class="shell">
-    <header class="topbar"><a class="wordmark" href="./">NOEMA<span>.</span></a><span class="eyebrow"><span class="status-dot"></span> LOCAL GENERATIVE SYSTEM</span></header>
-    <section class="intro"><p class="eyebrow">01 / THE QUIET ENGINE</p><h1>A world<br><em>of your own.</em></h1><p>Enter a seed and watch a unique landscape unfold. A small moment of stillness, rendered entirely on your device.</p></section>
-    <section class="experience" aria-label="Generative landscape">
-      <div class="scene"><canvas id="world" aria-label="Procedural landscape with mountain ridges, moon and stars" role="img"></canvas><div class="scene-caption"><span><span class="status-dot"></span> LIVE WORLD</span><span id="palette-name">DUSK</span></div></div>
-      <div class="controls">
-        <form id="seed-form"><label for="seed">WORLD SEED</label><div class="seed-row"><input id="seed" maxlength="80" autocomplete="off" spellcheck="false" value="still water"><button type="submit" class="primary">Generate</button></div></form>
-        <div class="actions"><button type="button" id="shuffle">Surprise me</button><button type="button" id="motion" aria-pressed="false">Pause motion</button><button type="button" id="audio" aria-pressed="false">Enable sound</button></div>
-      </div>
-      <p class="feedback" id="feedback" role="status" aria-live="polite">Sound is off. Same seed, same world.</p>
-    </section>
-    <footer><span>DETERMINISTIC · NO API · NO TRACKING</span><a href="https://github.com/Abdihersii/Noema">Source on GitHub ↗</a></footer>
+  <main class="sheet">
+    <header class="masthead"><a class="wordmark" href="./">noema</a><p>Landscape studies<br>Abdirahman Hersi / 2026</p><a class="source" href="https://github.com/Abdihersii/Noema">Source code</a></header>
+    <div class="exhibition">
+      <section class="study-info" aria-label="Print settings">
+        <p class="edition">Series 01 — Generative prints</p>
+        <h1>Terrain<br><i>in ink.</i></h1>
+        <p class="intro">An imaginary landscape drawn from a seed. Every seed defines the terrain, colour and sound.</p>
+        <form id="seed-form"><label for="seed">Seed</label><div class="seed-row"><input id="seed" maxlength="80" autocomplete="off" spellcheck="false" value="still water"><button type="submit" class="primary">Draw</button></div></form>
+        <div class="controls"><button type="button" id="shuffle">Another landscape</button><button type="button" id="motion" aria-pressed="false">Pause motion</button><button type="button" id="audio" aria-pressed="false">Enable sound</button></div>
+        <p class="feedback" id="feedback" role="status" aria-live="polite">Sound off.</p>
+      </section>
+      <figure class="print">
+        <div class="print-mat"><canvas id="world" aria-label="Seeded landscape print with engraved terrain and a celestial disc" role="img"></canvas></div>
+        <figcaption><div><span class="caption-label">Plate 01</span><strong id="print-title">Still water</strong></div><div class="print-meta"><span id="palette-name">Dusk</span><span>Canvas 2D / seeded composition</span></div></figcaption>
+      </figure>
+    </div>
+    <footer><span>Made in the browser. No external services.</span><span>Same seed, same composition.</span></footer>
   </main>
   <script type="module" src="./src/main.js"></script>
 </body></html>
