@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e9e5db"><meta name="description" content="Noema. Seeded landscape prints made with Canvas 2D and Web Audio.">
+  <meta name="theme-color" content="#f4f5f4"><meta name="description" content="Noema. Seeded landscape prints made with Canvas 2D and Web Audio.">
   <title>Noema — Landscape studies</title><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -10,8 +10,7 @@
     <header class="masthead"><a class="wordmark" href="./">noema</a><p>Landscape studies<br>Abdirahman Hersi / 2026</p><a class="source" href="https://github.com/Abdihersii/Noema">Source code</a></header>
     <div class="exhibition">
       <section class="study-info" aria-label="Print settings">
-        <p class="edition">Series 01 — Generative prints</p>
-        <h1>Terrain<br><i>in ink.</i></h1>
+        <h1>Landscape studies</h1>
         <p class="intro">An imaginary landscape drawn from a seed. Every seed defines the terrain, colour and sound.</p>
         <form id="seed-form"><label for="seed">Seed</label><div class="seed-row"><input id="seed" maxlength="80" autocomplete="off" spellcheck="false" value="still water"><button type="submit" class="primary">Draw</button></div></form>
         <div class="controls"><button type="button" id="shuffle">Another landscape</button><button type="button" id="motion" aria-pressed="false">Pause motion</button><button type="button" id="audio" aria-pressed="false">Enable sound</button></div>
@@ -19,7 +18,7 @@
       </section>
       <figure class="print">
         <div class="print-mat"><canvas id="world" aria-label="Seeded landscape print with engraved terrain and a celestial disc" role="img"></canvas></div>
-        <figcaption><div><span class="caption-label">Plate 01</span><strong id="print-title">Still water</strong></div><div class="print-meta"><span id="palette-name">Dusk</span><span>Canvas 2D / seeded composition</span></div></figcaption>
+        <figcaption><div><span class="caption-label">Seed</span><strong id="print-title">Still water</strong></div><div class="print-meta"><span id="palette-name">Dusk</span><span>Canvas 2D / seeded composition</span></div></figcaption>
       </figure>
     </div>
     <footer><span>Made in the browser. No external services.</span><span>Same seed, same composition.</span></footer>
